@@ -1,0 +1,66 @@
+---
+title: "Codex CLI setup"
+description: "Configure OpenAI Codex CLI for your documentation workflow"
+icon: "terminal"
+---
+
+Codex CLI is OpenAI's open-source coding agent that runs in your terminal. This guide will help you set up Codex CLI to write and maintain your documentation.
+
+## Prerequisites
+
+- Node.js 18+ installed
+- ChatGPT Plus/Pro/Team account, or an OpenAI API key
+
+## Setup
+
+1. Install Codex CLI globally:
+
+  ```bash
+  npm install -g @openai/codex
+  ```
+
+2. Navigate to your docs directory.
+3. (Optional) Add the `AGENTS.md` file below to your project.
+4. Run `codex` to start an interactive session.
+
+## Create `AGENTS.md`
+
+Create an `AGENTS.md` file at the root of your documentation repository so Codex picks up your conventions on every run:
+
+````markdown
+# Mintlify documentation
+
+## Working relationship
+- Push back on unclear or weak ideas. Cite the file and line when you do.
+- Ask for clarification instead of guessing.
+- Never invent APIs, flags, or behavior. Verify against source or live docs.
+
+## Project context
+- Format: MDX files with YAML frontmatter
+- Config: `docs.json` controls navigation, theme, and settings
+- Components: Mintlify components (Card, CardGroup, Steps, Tabs, Accordion, etc.)
+
+## Writing standards
+- Use sentence case for headings
+- Keep paragraphs under 4 lines
+- Prefer concrete examples over abstract descriptions
+- Every new page must be added to `docs.json` navigation
+- Run `mint dev` locally before opening a PR
+
+## What to avoid
+- Marketing language ("seamlessly", "effortlessly", "powerful")
+- Duplicating content that already lives in another page; link instead
+- Breaking existing anchor links when renaming headings
+````
+
+## Useful flags
+
+- `codex -m gpt-5-codex` selects a specific model
+- `codex --full-auto` lets the agent run shell and edit commands without per-step approval
+- `codex exec "<task>"` runs a one-shot, non-interactive task, useful in CI
+
+## Tips
+
+- Point Codex at one page at a time for edits. Smaller scope produces tighter diffs.
+- Ask it to update `docs.json` whenever you add or rename a page.
+- After larger refactors, ask Codex to grep for broken internal links before you commit.
